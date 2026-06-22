@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!--
+  Recipe Machine — README banner (source).
+  Editorial-cookbook style: warm stone/cream ground, Fraunces serif wordmark,
+  amber accent rule, Inter tagline. Reuses the app's own self-hosted fonts.
+
+  Render to PNG with headless Chrome (run from repo root):
+    google-chrome --headless --screenshot=assets/banner.png \
+      --window-size=1200,300 --force-device-scale-factor=2 --hide-scrollbars \
+      --default-background-color=00000000 --virtual-time-budget=4000 \
+      --run-all-compositor-stages-before-draw \
+      "file://$PWD/assets/banner.html"
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face {
+    font-family: 'Fraunces';
+    src: url('file:///home/kb/Desktop/projects/recipe-machine/public/fonts/Fraunces-Variable.ttf') format('truetype-variations');
+    font-weight: 100 900;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'Inter';
+    src: url('file:///home/kb/Desktop/projects/recipe-machine/public/fonts/Inter-Variable.woff2') format('woff2-variations');
+    font-weight: 100 900;
+    font-display: block;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { width: 1200px; height: 300px; }
+
+  .banner {
+    position: relative;
+    width: 1200px;
+    height: 300px;
+    overflow: hidden;
+    /* warm stone/cream ground with a faint amber glow in the corner */
+    background:
+      radial-gradient(120% 160% at 100% 0%, #fdf4e3 0%, rgba(253,244,227,0) 45%),
+      radial-gradient(140% 180% at 0% 100%, #fbf1e6 0%, rgba(251,241,230,0) 40%),
+      #faf8f5;
+    border: 1px solid #fde9c8;            /* amber-100 hairline */
+    box-shadow: inset 0 -4px 0 0 #f59e0b; /* amber-500 baseline rule */
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #1c1917; /* stone-900 */
+  }
+
+  /* left accent bar */
+  .banner::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 8px;
+    background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%);
+  }
+
+  .content {
+    position: absolute;
+    left: 72px;
+    top: 50%;
+    transform: translateY(-50%);
+    max-width: 760px;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: #b45309; /* amber-700 */
+    margin-bottom: 16px;
+  }
+  .eyebrow .diamond { font-size: 12px; color: #f59e0b; transform: translateY(-1px); }
+
+  .wordmark {
+    font-family: 'Fraunces', Georgia, serif;
+    font-variation-settings: 'opsz' 144, 'wght' 460, 'SOFT' 0, 'WONK' 0;
+    font-size: 84px;
+    line-height: 0.98;
+    letter-spacing: -0.015em;
+    color: #1c1917;
+  }
+  .wordmark .machine { color: #292524; } /* stone-800 */
+
+  .rule {
+    width: 132px;
+    height: 5px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    margin: 22px 0 18px;
+  }
+
+  .tagline {
+    font-size: 23px;
+    line-height: 1.4;
+    font-weight: 420;
+    color: #57534e; /* stone-600 */
+    max-width: 620px;
+  }
+  .tagline .accent { color: #1c1917; font-weight: 600; }
+
+  .features {
+    margin-top: 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #92400e; /* amber-800 */
+  }
+  .features .dot { color: #d6a35c; font-weight: 700; }
+
+  /* decorative line-art whisk on the right */
+  .art {
+    position: absolute;
+    right: 56px;
+    top: 50%;
+    transform: translateY(-50%) rotate(8deg);
+    opacity: 0.5;
+  }
+</style>
+</head>
+<body>
+  <div class="banner">
+    <div class="content">
+      <div class="eyebrow"><span class="diamond">◆</span> Markdown-first &nbsp;·&nbsp; Self-hosted</div>
+      <div class="wordmark">Recipe<span class="machine"> Machine</span></div>
+      <div class="rule"></div>
+      <div class="tagline">Your <span class="accent">markdown recipes</span>, as a searchable web kitchen.<br>Scale, shop, and cook — fully offline on your own LAN.</div>
+      <div class="features">
+        Browse <span class="dot">·</span> Scale <span class="dot">·</span> Shop <span class="dot">·</span> Cook
+      </div>
+    </div>
+
+    <!-- whisk: simple line art (handle + bulb of fanned wires) -->
+    <svg class="art" width="200" height="248" viewBox="0 0 200 248" fill="none"
+         stroke="#e3a23a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <!-- handle -->
+      <path d="M118 14 L100 92" />
+      <!-- collar -->
+      <path d="M84 90 q16 11 33 0" stroke-width="6"/>
+      <!-- outer frame of the bulb -->
+      <path d="M101 98 C 40 138, 40 214, 100 236 C 160 214, 160 138, 99 98" />
+      <!-- inner fanned wires -->
+      <path d="M100 100 C 78 150, 82 210, 100 236" opacity="0.8"/>
+      <path d="M100 100 C 122 150, 118 210, 100 236" opacity="0.8"/>
+      <path d="M100 100 C 56 146, 62 206, 100 236" opacity="0.55"/>
+      <path d="M100 100 C 144 146, 138 206, 100 236" opacity="0.55"/>
+    </svg>
+  </div>
+</body>
+</html>

@@ -1,10 +1,19 @@
-# Recipe Machine
+<div align="center">
 
-> A self-hosted recipe library that turns a directory of markdown
-> files into a searchable, scalable, shopping-list-generating,
-> editable web app. Designed for the home LAN.
+<img src="assets/banner.png" alt="Recipe Machine" width="820">
 
-![Home page](docs/screenshots/home.png)
+**A self-hosted, markdown-first recipe library — turn a directory of `.md` files into a
+searchable, scalable, shopping-list-generating, editable web app for your home LAN.**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-1.1-f59e0b.svg)](CHANGELOG.md)
+[![PHP 8.3](https://img.shields.io/badge/PHP-8.3-777BB4.svg?logo=php&logoColor=white)](composer.json)
+[![Laravel 11](https://img.shields.io/badge/Laravel-11-FF2D20.svg?logo=laravel&logoColor=white)](composer.json)
+[![Tests](https://img.shields.io/badge/tests-498%20passing-3fb950.svg)](tests)
+[![Docker](https://img.shields.io/badge/Docker-ready-2496ED.svg?logo=docker&logoColor=white)](docker-compose.yml)
+[![Self-hosted](https://img.shields.io/badge/self--hosted-offline--first-78716c.svg)](#running-it-yourself)
+
+</div>
 
 ## What this is
 
@@ -55,6 +64,11 @@ phones home at request time.
   [docs/editing.md](docs/editing.md) for the workflow.
 
 ## Screenshots
+
+### Home page
+![Home page](docs/screenshots/home.png)
+
+Browse by category, jump into search, or pick up where you left off.
 
 ### Recipe detail page — Hawaiian Rolls
 ![Recipe detail — Hawaiian Rolls](docs/screenshots/hawaiian-rolls.png)
@@ -284,6 +298,9 @@ for long recipes, swipe gestures for mobile cooking mode, phone-
 specific first-draft data-entry UX in the editor, and a few prompt
 + cache refinements for the LLM fallback. Nothing blocking the
 day-to-day "look up a recipe and cook it" workflow.
+
+A version-by-version history of what shipped lives in
+[CHANGELOG.md](CHANGELOG.md).
 
 ## Credits
 
