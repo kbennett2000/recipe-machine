@@ -28,7 +28,7 @@ chmod ug+rw "$DB"
 [ -f .env ] || cp .env.example .env || true
 if ! grep -qE '^APP_KEY=base64:' .env 2>/dev/null; then
     echo "[entrypoint] No APP_KEY — generating one…"
-    php artisan key:generate --force || echo "[entrypoint] WARN: key:generate failed; continuing without a fresh key"
+    php artisan key:generate --force || echo "[entrypoint] WARN: couldn't write APP_KEY to .env (host file not writable by the container — common on rootless/userns Docker). Generate it host-side instead: run 'make key' then restart. Continuing without a key for now."
 fi
 
 echo "[entrypoint] Running migrations…"

@@ -171,25 +171,28 @@ spare laptop, whatever can run Docker. There's no public-deployment
 story; the app has no auth and treats every visitor as
 fully-privileged.
 
-**Prerequisites:** Docker + Docker Compose.
+**Prerequisites:** Docker + Docker Compose, plus `openssl` on the
+host (standard on Linux/macOS) for one-time `APP_KEY` generation.
 
 **First boot:**
 
 ```sh
 git clone https://github.com/kbennett2000/recipe-machine.git
 cd recipe-machine
-cp .env.example .env
-touch database/database.sqlite     # required for the bind mount
-make rebuild                       # build + boot + migrate
+make rebuild                       # creates .env + APP_KEY, builds, boots, migrates
 make reindex                       # parse recipes/ into the cache
 ```
 
-The `cp .env.example .env` step is required: `.env` is bind-mounted
-into the container (so its settings survive image rebuilds), and a
-single-file bind mount needs the file to already exist — otherwise
-Docker creates it as a *directory*. On first boot the container
-auto-generates the Laravel `APP_KEY` into that `.env` if it's
-missing, so there's no separate `key:generate` step to run.
+`make rebuild` (and `make dev`) first run `make key`, which creates
+`.env` from `.env.example` if needed and generates a Laravel `APP_KEY`
+into it — **host-side**, so it works on every Docker setup. That last
+point matters: `.env` is bind-mounted into the container, and on
+rootless / userns-remapped Docker the container can't write the host
+`.env`, so generating the key inside the container would fail with
+"Permission denied". Generating it on the host (where you own the
+file) sidesteps that. The key is idempotent — it's generated once and
+preserved across rebuilds and updates (`.env` is git-ignored). If you
+ever need to (re)generate it manually, run `make key`.
 
 Open <http://localhost:8000>. To access from other devices on the
 LAN, replace `localhost` with the host's LAN IP (e.g.
