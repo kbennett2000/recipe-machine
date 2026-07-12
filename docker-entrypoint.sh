@@ -16,14 +16,19 @@ mkdir -p /var/www/html/database
 touch "$DB"
 chmod ug+rw "$DB"
 
-# Ensure an app encryption key exists (first boot, or after .env was reset).
-# Guarded on ^APP_KEY=base64: so we generate once and DON'T churn the key —
-# and thus invalidate sessions — on warm restarts. Runs before migrate/reindex/
-# serve so the encrypter is ready before anything needs it. (The `if !`
-# condition is exempt from `set -e`.)
+# Ensure .env exists and carries an app encryption key (first boot, or after
+# .env was reset). Guarded on ^APP_KEY=base64: so we generate once and DON'T
+# churn the key — and thus invalidate sessions — on warm restarts. Runs before
+# migrate/reindex/serve so the encrypter is ready before anything needs it.
+#
+# Deliberately NON-FATAL: `set -e` is active, but a keyless boot that still
+# serves is better than a crash that would leave the container down and break
+# `make rebuild`'s subsequent `docker compose exec` steps. So every command
+# here swallows its own failure.
+[ -f .env ] || cp .env.example .env || true
 if ! grep -qE '^APP_KEY=base64:' .env 2>/dev/null; then
     echo "[entrypoint] No APP_KEY — generating one…"
-    php artisan key:generate --force
+    php artisan key:generate --force || echo "[entrypoint] WARN: key:generate failed; continuing without a fresh key"
 fi
 
 echo "[entrypoint] Running migrations…"
