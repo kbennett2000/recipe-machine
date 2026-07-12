@@ -1,0 +1,6 @@
+# Keep local secrets and state out of the image. .env is provided at runtime via
+# a bind mount (see docker-compose.yml); the encryption key must not be baked in.
+.env
+.env.backup
+.env.production
+.git

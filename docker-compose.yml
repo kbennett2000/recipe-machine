@@ -24,4 +24,9 @@ services:
       # required. (Phase 10 fix for the named-volume migration shadowing
       # issue noted in TODO.md.)
       - ./database/database.sqlite:/var/www/html/database/database.sqlite
+      # Make the host .env authoritative so APP_KEY (and other settings) persist
+      # across image rebuilds instead of being baked in. NOTE: ./.env must already
+      # exist as a FILE before `docker compose up`, or Docker creates it as a
+      # directory. `cp .env.example .env` (see README first boot) satisfies this.
+      - ./.env:/var/www/html/.env
     restart: unless-stopped

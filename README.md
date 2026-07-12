@@ -184,6 +184,13 @@ make rebuild                       # build + boot + migrate
 make reindex                       # parse recipes/ into the cache
 ```
 
+The `cp .env.example .env` step is required: `.env` is bind-mounted
+into the container (so its settings survive image rebuilds), and a
+single-file bind mount needs the file to already exist — otherwise
+Docker creates it as a *directory*. On first boot the container
+auto-generates the Laravel `APP_KEY` into that `.env` if it's
+missing, so there's no separate `key:generate` step to run.
+
 Open <http://localhost:8000>. To access from other devices on the
 LAN, replace `localhost` with the host's LAN IP (e.g.
 `http://192.168.1.42:8000`).

@@ -16,6 +16,16 @@ mkdir -p /var/www/html/database
 touch "$DB"
 chmod ug+rw "$DB"
 
+# Ensure an app encryption key exists (first boot, or after .env was reset).
+# Guarded on ^APP_KEY=base64: so we generate once and DON'T churn the key —
+# and thus invalidate sessions — on warm restarts. Runs before migrate/reindex/
+# serve so the encrypter is ready before anything needs it. (The `if !`
+# condition is exempt from `set -e`.)
+if ! grep -qE '^APP_KEY=base64:' .env 2>/dev/null; then
+    echo "[entrypoint] No APP_KEY — generating one…"
+    php artisan key:generate --force
+fi
+
 echo "[entrypoint] Running migrations…"
 php artisan migrate --force --no-interaction
 
